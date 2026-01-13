@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💜</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #f3e8ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Georgia', serif;
+    }
+
+    .container {
+        position: relative;
+        width: 300px;
+        height: 200px;
+        cursor: pointer;
+    }
+
+    .envelope {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #7b2cbf;
+        border-radius: 8px;
+        z-index: 2;
+    }
+
+    .flap {
+        position: absolute;
+        top: 0;
+        width: 0;
+        height: 0;
+        border-left: 150px solid transparent;
+        border-right: 150px solid transparent;
+        border-top: 100px solid #9d4edd;
+        transform-origin: top;
+        transition: transform 0.8s ease;
+        z-index: 3;
+    }
+
+    .paper {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        width: 280px;
+        height: 0;
+        background: white;
+        border-radius: 5px;
+        overflow: hidden;
+        transition: height 1s ease;
+        z-index: 1;
+        padding: 0 15px;
+        box-sizing: border-box;
+    }
+
+    .paper p {
+        opacity: 0;
+        transition: opacity 0.8s ease 0.6s;
+        white-space: pre-line;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .open .flap {
+        transform: rotateX(180deg);
+    }
+
+    .open .paper {
+        height: 380px;
+    }
+
+    .open .paper p {
+        opacity: 1;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="envelope"></div>
+    <div class="paper">
+        <p>
+Happy 1st Month Honey
+
+I can’t believe it’s already been a month since we made this official. Even though there are miles between us, I’ve never felt closer to someone. This past month has shown me that distance really is just a number when you find the right person.
+
+Thank you for all the late-night calls, the endless texts, and for making me smile just by looking at my phone. I miss you every day, but knowing I have you makes every mile worth it.
+
+This month has taught me that love isn't just about being in the same room; it’s about the way you support me, the way you make me laugh through a screen, and the way you’ve become my safe harbor from afar. You make the distance feel small because the space you occupy in my heart is so big. You’re the first person I want to talk to when I wake up and the last voice I want to hear before I go to sleep.
+
+Thank you for choosing and opening your gate for me; I love you more than words can say.
+        </p>
+    </div>
+</div>
+
+<script>
+function openLetter() {
+    document.querySelector('.container').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
